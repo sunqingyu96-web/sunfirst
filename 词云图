@@ -1,0 +1,12 @@
+from wordcloud import WordCloud
+import jieba
+text = ' '.join(df['song_name'].tolist())
+words = ' '.join(jieba.cut(text))
+wc = WordCloud(
+    font_path='C:/Windows/Fonts/simhei.ttf',  # Windows字体路径
+    width=800, height=400,
+    background_color='white',
+    max_words=80
+)
+wc.generate(words)
+wc.to_file('charts/wordcloud.png')
